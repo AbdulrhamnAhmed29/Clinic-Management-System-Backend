@@ -8,6 +8,7 @@ import { ZodError } from "zod";
 import { AuthRoutes } from "./src/auth/routes.js";
 import { tenantRouter } from "./src/features/tenant/routes.js";
 import cors from "cors"
+import cloudinary from "./src/config/cloudinary.js";
 dotenv.config()
 const app = express();
 const PORT = process.env.PORT
@@ -29,6 +30,7 @@ app.use("/api/ticket", ticketRouter)
 app.use("/api/queues", queueRouter)
 app.use("/api/users", userRouter)
 app.use("/api/tenant", tenantRouter)
+
 
 app.use((error, req, res, next) => {
     if (error instanceof ZodError) {
