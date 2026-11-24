@@ -3,7 +3,7 @@ import { listUsersQuerySchema } from "../validators/userValidation.js";
 
 export const getUsersController = async (req, res, next) => {
   const validation = listUsersQuerySchema.safeParse(req.query);
-const tenantId = req.user.tenantId
+  const tenantId = req.user.tenantId
   if (!validation.success) {
     return res.status(400).json({
       message: "Invalid user query",
@@ -14,10 +14,13 @@ const tenantId = req.user.tenantId
     });
   }
   console.log(req.user);
-  
 
+  let filter = {}
   const { cursor, limit, role } = validation.data;
-  const filter = { tenantId };
+  if (req.user.role !== "super_admin") {
+    filter.tenantId = { tenantId };
+  }
+
   if (role) filter.role = role
 
 
@@ -31,8 +34,8 @@ const tenantId = req.user.tenantId
   try {
     const [users] = await Promise.all([
       User.find(filter)
-        .select(" role name ")
         .populate("tenantId", "name")
+
         .limit(limit + 1),
     ]);
     if (users.length > limit) {
@@ -45,7 +48,7 @@ const tenantId = req.user.tenantId
       users,
       nextCursor,
       hasMore,
-      count:users.length
+      count: users.length
 
     });
   } catch (error) {

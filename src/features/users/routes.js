@@ -13,6 +13,7 @@ import { authorized } from "../../auth/middlewares/authorized.js";
 import { authenticated } from "../../auth/middlewares/authnticated.js";
 import { upload } from "../../middlewares/uploadImages.js";
 import { uploadImagesControllers } from "./controller/uploadImagesController.js";
+import { getCurrentUser } from "./controller/getCurrantUser.js";
 
 export const userRouter = Router();
 userRouter
@@ -39,5 +40,5 @@ userRouter
     authorized("super_admin", "clinic_admin"),
     deleteUserController
   );
-
+userRouter.get("/auth/me", authenticated, authorized("super_admin", "clinic_admin", "employee"), getCurrentUser)
 userRouter.post("/upload", upload.single("image"), uploadImagesControllers)

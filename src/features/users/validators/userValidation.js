@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const userRoleSchema = z.enum(["super_admin" ,"clinic_admin", "employee"]);
+const userRoleSchema = z.enum(["super_admin", "clinic_admin", "employee"]);
 const passwordSchema = z.string().min(8, "Password must be at least 8 characters");
 
 export const isValidUserId = (id) => /^[a-f\d]{24}$/i.test(id);
@@ -10,7 +10,8 @@ export const createUserSchema = z.object({
   email: z.string().trim().email("A valid email is required").toLowerCase(),
   password: passwordSchema,
   role: userRoleSchema.optional(),
-  tenantId:z.string().optional()
+  tenantId: z.string().optional(),
+  image: z.string().optional()
 });
 
 export const updateUserSchema = z
@@ -19,6 +20,7 @@ export const updateUserSchema = z
     email: z.string().trim().email("A valid email is required").toLowerCase(),
     password: passwordSchema,
     role: userRoleSchema,
+
   })
   .partial()
   .refine((data) => Object.keys(data).length > 0, {
@@ -29,5 +31,5 @@ export const listUsersQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
   role: userRoleSchema.optional(),
-  cursor:z.string().optional()
+  cursor: z.string().optional()
 });

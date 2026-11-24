@@ -24,7 +24,8 @@ tenantRouter.post(
 
 tenantRouter.get(
   "/",
-    authorized("super_admin"),
+  authenticated,
+  authorized("super_admin"),
   getTenantsController
 );
 

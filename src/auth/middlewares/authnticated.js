@@ -55,6 +55,6 @@ export const authenticated = (req, res, next) => {
     });
   }
 
-  req.user = { id: payload.id, role: payload.role , tenantId:payload.tenantId  };
+  req.user = { id: payload.id, role: payload.role , name:payload.name,email:payload.email, tenantId:payload.tenantId  };
   return next();
 };

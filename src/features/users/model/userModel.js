@@ -21,9 +21,9 @@ const userSchema = new mongoose.Schema(
       required: true,
       select: false,
     },
-    image:{
-      type:String,
-      required:false,
+    image: {
+      type: String,
+      required: false,
     },
 
     role: {
@@ -34,6 +34,7 @@ const userSchema = new mongoose.Schema(
     tenantId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Tenant",
+     
     }
   },
   { timestamps: true }
