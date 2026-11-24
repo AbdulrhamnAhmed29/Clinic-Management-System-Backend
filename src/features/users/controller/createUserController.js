@@ -9,6 +9,8 @@ export const createUserController = async (req, res, next) => {
       ...req.body,
       password: await bcrypt.hash(req.body.password, 12),
     });
+    console.log(user);
+    
 
     return res.status(201).json({
       message: "User created successfully",
