@@ -26,7 +26,7 @@ const ticketSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["waiting", "completed", "skipped", "cancelled"],
+      enum: ["waiting", "completed", "skipped", "cancelled" , "serving"],
       default: "waiting",
     },
     scheduledAt: {
@@ -44,7 +44,7 @@ const ticketSchema = new mongoose.Schema(
 );
 
 ticketSchema.index({ tenantId: 1, queueId: 1, dateString: 1, ticketNumber: 1 }, { unique: true }); 
-ticketSchema.index({ queueId: 1, dateString: 1, status: 1, ticketNumber: 1 });
+ticketSchema.index({ tenantId: 1, queueId: 1, dateString: 1, status: 1, ticketNumber: 1 });
 
 const Ticket = mongoose.model("Ticket", ticketSchema);
 export default Ticket;

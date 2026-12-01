@@ -14,7 +14,7 @@ ticketRouter.get("/:id", authenticated, authorized( "super_admin","clinic_admin"
 ticketRouter.post(
   "/",
   authenticated,
-  authorized( "super_admin","clinic_admin", "employee"),
+  authorized( "clinic_admin", "employee"),
   validateBody(createTicketSchema),
   createTicketController
 );

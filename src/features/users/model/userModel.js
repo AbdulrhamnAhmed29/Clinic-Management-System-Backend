@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { required } from "zod/mini";
 
 const userSchema = new mongoose.Schema(
   {
@@ -15,7 +16,9 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-
+    queueId: {
+      type: mongoose.Schema.Types.ObjectId, ref: "Queue", default: null
+    },
     password: {
       type: String,
       required: true,
@@ -24,6 +27,7 @@ const userSchema = new mongoose.Schema(
     image: {
       type: String,
       required: false,
+
     },
 
     role: {
@@ -34,7 +38,7 @@ const userSchema = new mongoose.Schema(
     tenantId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Tenant",
-     
+
     }
   },
   { timestamps: true }

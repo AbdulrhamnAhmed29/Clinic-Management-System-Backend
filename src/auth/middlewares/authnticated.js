@@ -28,7 +28,7 @@ export const authenticated = (req, res, next) => {
   let payload;
   try {
     payload = jwt.verify(token, process.env.JWT_SECRET);
-    
+
   } catch (error) {
     if (
       error instanceof jwt.JsonWebTokenError ||
@@ -55,6 +55,13 @@ export const authenticated = (req, res, next) => {
     });
   }
 
-  req.user = { id: payload.id, role: payload.role , name:payload.name,email:payload.email, tenantId:payload.tenantId  };
+  req.user = {
+    id: payload.id,
+    role: payload.role,
+    name: payload.name,
+    email: payload.email,
+    tenantId: payload.tenantId,
+    queueId: payload.role === "employee" ? payload.queueId : null
+  };
   return next();
 };

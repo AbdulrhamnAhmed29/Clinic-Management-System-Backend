@@ -28,6 +28,11 @@ const queueSchema = new mongoose.Schema(
       enum: ["active", "paused", "closed"],
       default: "active",
     },
+    assignedTo: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
 
     lastTicketNumber: {
       type: Number,

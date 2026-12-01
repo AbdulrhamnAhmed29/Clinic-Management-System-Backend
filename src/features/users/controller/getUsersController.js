@@ -18,14 +18,14 @@ export const getUsersController = async (req, res, next) => {
   let filter = {}
   const { cursor, limit, role } = validation.data;
   if (req.user.role !== "super_admin") {
-    filter.tenantId = { tenantId };
+    filter.tenantId = tenantId;
   }
 
   if (role) filter.role = role
 
 
   if (cursor) {
-    filter._id = { $gt: cursor }
+    filter._id = { $lt: cursor }
   }
 
   let hasMore = false;
@@ -35,10 +35,10 @@ export const getUsersController = async (req, res, next) => {
     const [users] = await Promise.all([
       User.find(filter)
         .populate("tenantId", "name")
-
-        .limit(limit + 1),
+        .sort({ createdAt: -1 })
+        .limit(Number(limit) + 1),
     ]);
-    if (users.length > limit) {
+    if (users.length > Number(limit)) {
       hasMore = true;
       users.pop();
     }
