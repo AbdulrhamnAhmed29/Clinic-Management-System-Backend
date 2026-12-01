@@ -9,14 +9,16 @@ const queueStatusSchema = z.enum(["active", "paused", "closed"]);
 export const createQueueSchema = z.object({
   name: z.string().trim().min(1, "Queue name is required").max(100),
   description: z.string().trim().max(500).optional(),
-  
+  assignedTo: objectIdSchema.optional(),
   status: queueStatusSchema.optional(),
+  assignedTo: objectIdSchema.optional(),
 });
 
 export const updateQueueSchema = z
   .object({
     name: z.string().trim().min(1, "Queue name cannot be empty").max(100),
     description: z.string().trim().max(500),
+    assignedTo: objectIdSchema.optional(),
     status: queueStatusSchema,
   })
   .partial()

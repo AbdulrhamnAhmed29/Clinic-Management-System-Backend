@@ -8,6 +8,8 @@ export const loginController = async (req, res, next) => {
 
   try {
     const user = await User.findOne({ email: normalizedEmail }).select("+password");
+    console.log(user);
+    
 
     if (!user) {
       return res.status(401).json({
@@ -32,7 +34,7 @@ export const loginController = async (req, res, next) => {
     }
 
     const token = jwt.sign(
-      { id: user._id.toString(), role: user.role, tenantId: user.role != "super_admin" ? user.tenantId : null},
+      { id: user._id.toString(), role: user.role, tenantId: user.role !== "super_admin" ? user.tenantId : null },
       process.env.JWT_SECRET,
       { expiresIn: "1d" }
     );
@@ -54,6 +56,7 @@ export const loginController = async (req, res, next) => {
           name: user.name,
           email: user.email,
           role: user.role,
+          tenantId: user.tenantId,
         },
       });
   } catch (error) {

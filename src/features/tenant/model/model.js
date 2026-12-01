@@ -8,10 +8,6 @@ const tenantSchema = new mongoose.Schema(
       trim: true
     },
 
-    logo: {
-      type: String,
-      default: null
-    },
 
     address: {
       type: String,
