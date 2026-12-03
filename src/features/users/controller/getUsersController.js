@@ -13,7 +13,6 @@ export const getUsersController = async (req, res, next) => {
       })),
     });
   }
-  console.log(req.user);
 
   let filter = {}
   const { cursor, limit, role } = validation.data;
@@ -35,23 +34,24 @@ export const getUsersController = async (req, res, next) => {
     const [users] = await Promise.all([
       User.find(filter)
         .populate("tenantId", "name")
+        .populate("queueId", "name")
         .sort({ createdAt: -1 })
-        .limit(Number(limit) + 1),
+  .limit(Number(limit) + 1),
     ]);
-    if (users.length > Number(limit)) {
-      hasMore = true;
-      users.pop();
-    }
+if (users.length > Number(limit)) {
+  hasMore = true;
+  users.pop();
+}
 
-    const nextCursor = hasMore ? users[users.length - 1]._id : null
-    return res.status(200).json({
-      users,
-      nextCursor,
-      hasMore,
-      count: users.length
+const nextCursor = hasMore ? users[users.length - 1]._id : null
+return res.status(200).json({
+  users,
+  nextCursor,
+  hasMore,
+  count: users.length
 
-    });
+});
   } catch (error) {
-    return next(error);
-  }
+  return next(error);
+}
 };
