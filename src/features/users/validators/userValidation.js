@@ -27,6 +27,13 @@ export const updateUserSchema = z
     email: z.string().trim().email("A valid email is required").toLowerCase(),
     password: passwordSchema,
     role: userRoleSchema,
+    tenantId: z.string().optional(),
+    queueId: z.string().optional(),
+    image: z.preprocess(
+      (val) => (val === null || val === "" ? undefined : val),
+      z.string().optional()
+    ),
+
 
   })
   .partial()

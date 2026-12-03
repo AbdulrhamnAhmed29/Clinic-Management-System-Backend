@@ -14,19 +14,10 @@ export const getQueuesController = async (req, res, next) => {
     });
   }
 
-  const { page, limit, status } = validation.data;
-  const filter = status ? {
-    status,
-    createdBy,
-  } : {};
+
 
   try {
-    const [queues, total] = await Promise.all([
-      Queue.find(filter)
-        .sort({ createdAt: -1 })
-        .limit(limit),
-      Queue.countDocuments(filter),
-    ]);
+  const queues = await Queue.find().select("name").lean();
 
     return res.status(200).json({
       queues,

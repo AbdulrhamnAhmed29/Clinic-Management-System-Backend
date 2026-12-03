@@ -36,7 +36,7 @@ tenantRouter.get(
   getTenantByIdController
 );
 
-tenantRouter.patch(
+tenantRouter.put(
   "/:id",
   authenticated,
   authorized("super_admin"),

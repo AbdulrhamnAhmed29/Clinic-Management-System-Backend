@@ -29,7 +29,7 @@ userRouter
 userRouter
   .route("/:id")
   .get(authenticated, authorized("super_admin", "clinic_admin"), getUserByIdController)
-  .patch(
+  .put(
     authenticated,
     authorized("super_admin", "clinic_admin"),
     validateBody(updateUserSchema),
