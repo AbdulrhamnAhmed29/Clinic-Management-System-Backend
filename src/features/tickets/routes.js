@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { validateBody } from "../../middlewares/createMiddlewares.js";
-import { createTicketController } from "./controller/createTicketController.js";
-import { getTicketController } from "./controller/getTicketController.js";
-import { getTicketById } from "./controller/getTicketById.js";
-import { updateTicketController } from "./controller/updateController.js";
-import { deleteTicketController } from "./controller/deleteTicketController.js";
+import { createTicketController } from "./controllers/createTicketController.js";
+import { getTicketController } from "./controllers/getTicketsController.js";
+import { getTicketById } from "./controllers/getTicketById.js";
+import { updateTicketController } from "./controllers/updateTicketController.js";
+import { deleteTicketController } from "./controllers/deleteTicketController.js";
 import { createTicketSchema } from "./validators/createTicketValidation.js";
 import { authenticated } from "../../auth/middlewares/authnticated.js";
 import { authorized } from "../../auth/middlewares/authorized.js";

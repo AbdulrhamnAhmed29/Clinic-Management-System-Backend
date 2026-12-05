@@ -7,6 +7,7 @@ import { userRouter } from "./src/features/users/routes.js";
 import { ZodError } from "zod";
 import { AuthRoutes } from "./src/auth/routes.js";
 import { tenantRouter } from "./src/features/tenant/routes.js";
+import { reportsRouter } from "./src/features/reports/routes.js";
 import cors from "cors"
 import cloudinary from "./src/config/cloudinary.js";
 dotenv.config()
@@ -30,6 +31,7 @@ app.use("/api/ticket", ticketRouter)
 app.use("/api/queues", queueRouter)
 app.use("/api/users", userRouter)
 app.use("/api/tenant", tenantRouter)
+app.use("/api/reports", reportsRouter)
 
 
 app.use((error, req, res, next) => {

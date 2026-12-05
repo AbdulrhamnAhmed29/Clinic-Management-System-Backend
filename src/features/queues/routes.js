@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { validateBody } from "../../middlewares/createMiddlewares.js";
-import { createQueueController } from "./controller/createQueueController.js";
-import { deleteQueueController } from "./controller/deleteQueueController.js";
-import { getQueueByIdController } from "./controller/getQueueByIdController.js";
-import { getQueuesController } from "./controller/getQueuesController.js";
-import { updateQueueController } from "./controller/updateQueueController.js";
+import { createQueueController } from "./controllers/createQueueController.js";
+import { deleteQueueController } from "./controllers/deleteQueueController.js";
+import { getQueueByIdController } from "./controllers/getQueueByIdController.js";
+import { getQueuesController } from "./controllers/getQueuesController.js";
+import { updateQueueController } from "./controllers/updateQueueController.js";
 import {
   createQueueSchema,
   updateQueueSchema,

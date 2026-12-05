@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { validateBody } from "../../middlewares/createMiddlewares.js";
-import { createUserController } from "./controller/createUserController.js";
-import { deleteUserController } from "./controller/deleteUserController.js";
-import { getUserByIdController } from "./controller/getUserByIdController.js";
-import { getUsersController } from "./controller/getUsersController.js";
-import { updateUserController } from "./controller/updateUserController.js";
+import { createUserController } from "./controllers/createUserController.js";
+import { deleteUserController } from "./controllers/deleteUserController.js";
+import { getUserByIdController } from "./controllers/getUserByIdController.js";
+import { getUsersController } from "./controllers/getUsersController.js";
+import { updateUserController } from "./controllers/updateUserController.js";
 import {
   createUserSchema,
   updateUserSchema,
@@ -12,8 +12,8 @@ import {
 import { authorized } from "../../auth/middlewares/authorized.js";
 import { authenticated } from "../../auth/middlewares/authnticated.js";
 import { upload } from "../../middlewares/uploadImages.js";
-import { uploadImagesControllers } from "./controller/uploadImagesController.js";
-import { getCurrentUser } from "./controller/getCurrantUser.js";
+import { uploadImagesControllers } from "./controllers/uploadImagesController.js";
+import { getCurrentUser } from "./controllers/getCurrantUser.js";
 
 export const userRouter = Router();
 userRouter

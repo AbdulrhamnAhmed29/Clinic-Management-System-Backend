@@ -7,6 +7,5 @@ export const connectDb = async () => {
     } catch (error) {
         console.log(error);
         process.exit(1)
-
     }
 }
