@@ -4,6 +4,8 @@ import { listQueuesQuerySchema } from "../validators/queueValidation.js";
 export const getQueuesController = async (req, res, next) => {
   const validation = listQueuesQuerySchema.safeParse(req.query);
 
+  const actorTenantId = req.user.tenantId?._id || req.user.tenantId || null;  
+  console.log("actorTenantId:", actorTenantId);
   if (!validation.success) {
     return res.status(400).json({
       message: "Invalid queue query",
@@ -17,7 +19,7 @@ export const getQueuesController = async (req, res, next) => {
 
 
   try {
-  const queues = await Queue.find().select("name").lean();
+  const queues = await Queue.find({ tenantId: actorTenantId }).select("name tenantId").lean();
 
     return res.status(200).json({
       queues,
