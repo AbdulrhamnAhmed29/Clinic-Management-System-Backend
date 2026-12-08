@@ -14,7 +14,15 @@ export const createUserSchema = z.object({
   password: passwordSchema,
   role: roleInputSchema,
   tenantId: z.string().optional(),
-  queueId: z.string().optional(),
+  queueId:z.preprocess(
+      (val) => (val === null || val === "" ? undefined : val),
+      z.string().optional()
+    ),
+
+  image: z.preprocess(
+    (val) => (val === null || val === "" ? undefined : val),
+    z.string().optional()
+  ),
   image: z.preprocess(
     (val) => (val === null || val === "" ? undefined : val),
     z.string().optional()
@@ -28,7 +36,11 @@ export const updateUserSchema = z
     password: passwordSchema,
     role: userRoleSchema,
     tenantId: z.string().optional(),
-    queueId: z.string().optional(),
+    queueId: z.preprocess(
+      (val) => (val === null || val === "" ? undefined : val),
+      z.string().optional()
+    ),
+
     image: z.preprocess(
       (val) => (val === null || val === "" ? undefined : val),
       z.string().optional()
